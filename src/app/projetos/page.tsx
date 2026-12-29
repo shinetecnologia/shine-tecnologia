@@ -9,9 +9,9 @@ export default function ProjetosPage() {
     <main className="mx-auto max-w-5xl px-6 py-16">
       <h1 className="text-3xl font-medium">Projetos</h1>
       <p className="mt-3 max-w-xl" style={{ color: "var(--muted)" }}>
-        Um assistente pessoal a caminho das lojas de extensão, uma fábrica
-        de software com agentes, uma biblioteca open-source e o app onde eu
-        testo essa biblioteca.
+        Um assistente pessoal a caminho das lojas de extensão, dois plugins
+        pro Orca, uma biblioteca open-source e o app onde eu testo essa
+        biblioteca.
       </p>
 
       <div className="mt-10 flex flex-col gap-6">

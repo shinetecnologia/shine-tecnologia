@@ -25,7 +25,8 @@ export default function SobrePage() {
           Aqui junto o que construo por conta própria: o Janus, um assistente
           pessoal que roda no navegador sem mandar seus dados pra lugar
           nenhum; a Software Factory, que leva um card até uma PR em rascunho
-          usando agentes no Orca; e o aegis4j, uma biblioteca open-source pra
+          usando agentes no Orca; o Delivery Lens, que mostra num relatório o
+          que um branch entregou; e o aegis4j, uma biblioteca open-source pra
           usar IA generativa na JVM, junto com o Cronos, o app onde eu testo a
           lib.
         </p>

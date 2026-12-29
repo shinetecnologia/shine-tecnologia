@@ -31,8 +31,24 @@ export const projects: Project[] = [
     stack: ["Node.js 24", "Orca", "Claude Code", "Codex", "Antigravity"],
     status: "ferramenta",
     links: [
+      { label: "Abrir no Orca", href: "https://orca.dev/plugins/andrelucasrs.software-factory?catalog=community" },
+      { label: "Página no orca.dev", href: "https://orca.dev/plugins/andrelucasrs/orca-software-factory-plugin" },
+      { label: "Plugin no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory-plugin" },
       { label: "CLI no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory" },
-      { label: "Plugin do Orca", href: "https://github.com/AndreLucasrs/orca-software-factory-plugin" },
+    ],
+  },
+  {
+    slug: "delivery-lens",
+    name: "Delivery Lens",
+    tagline: "O que um branch entregou, com o pedido do lado e os diagramas prontos",
+    description:
+      "Gera um report.html que abre offline a partir de dois commits do git: o card ao lado do diff, a arquitetura, o grafo de arquivos, as dependências, rotas de API, mudanças de banco, infra e CI. Um agente pode acrescentar fluxos, riscos e testes, sempre marcados como IA. Cada diagrama também sai como arquivo .excalidraw. Funciona com GitHub, GitLab, Azure DevOps, Bitbucket, Gitea ou git puro, pela CLI ou como plugin do Orca.",
+    stack: ["Node.js 22", "git", "Excalidraw", "Orca"],
+    status: "ferramenta",
+    links: [
+      { label: "Abrir no Orca", href: "https://orca.dev/plugins/andrelucasrs.delivery-lens?catalog=community" },
+      { label: "Página no orca.dev", href: "https://orca.dev/plugins/AndreLucasrs/delivery-lens" },
+      { label: "GitHub", href: "https://github.com/AndreLucasrs/delivery-lens" },
     ],
   },
   {

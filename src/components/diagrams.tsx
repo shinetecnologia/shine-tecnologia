@@ -73,7 +73,7 @@ export function FactoryFlow() {
       <Down />
       <Box title="Aprovação" who="Claude · só lê" note="Aprova ou escala. Escalou, a decisão vira um gate no Orca pra você responder." />
       <Down />
-      <Box title="PR em rascunho + relatório" note="Só abre a PR com --open-pr. O relatório visual vem do delivery-lens." tone="muted" />
+      <Box title="PR em rascunho + relatório" note="Só abre a PR com --open-pr. O relatório visual vem do Delivery Lens." tone="muted" />
     </Figure>
   );
 }
@@ -208,7 +208,69 @@ export function GatewayCallFlow() {
   );
 }
 
+/* ---------- Delivery Lens ---------- */
+
+export function LensFlow() {
+  return (
+    <Figure caption="Linha cheia: sempre roda. Tracejado: opcional.">
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Box title="git base..head" who="obrigatório" note="Qualquer provedor, ou git puro." />
+        <Box title="Metadados da PR" who="opcional" note="Título, autor, card e CI, via gh, glab, az, tea ou REST." tone="muted" />
+      </div>
+      <Down />
+      <Box title="extract" who="determinístico" note="Mesma entrada, mesma saída. Gera extraction.json." />
+      <Down />
+      <div className="grid gap-2 sm:grid-cols-[1fr_1.4fr]">
+        <Box title="narrative.json" who="opcional · agente" note="Fluxos, riscos e testes. Passa pelo delivery-lens validate." tone="muted" />
+        <Box title="render" note="Junta os fatos, a narrativa e, se houver, o job da fábrica." tone="accent" />
+      </div>
+      <Down />
+      <div className="grid gap-2 sm:grid-cols-2">
+        <Box title="report.html" note="CSS, JS e SVG embutidos. Abre offline, no claro e no escuro." />
+        <Box title="diagrams/*.excalidraw" note="Um arquivo por diagrama, editável no Excalidraw." />
+      </div>
+    </Figure>
+  );
+}
+
+export function LensSources() {
+  const extracted = [
+    "arquivos, módulos e grafo de imports",
+    "dependências e tipo de bump",
+    "rotas de API adicionadas e removidas",
+    "modelos, migrations e entidades de banco",
+    "Dockerfile, compose, Terraform, Kubernetes",
+    "jobs de CI",
+    "config (de .env, só o nome das variáveis)",
+  ];
+  const inferred = ["fluxos de sequência", "fluxogramas", "lacunas", "riscos", "testes sugeridos"];
+  return (
+    <Figure caption="O relatório marca cada seção com a origem, pra você saber no que confiar sem conferir.">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="d-box">
+          <span className="d-who">extraído do git</span>
+          <ul className="d-list">
+            {extracted.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="d-box d-box-muted">
+          <span className="d-who">escrito por agente · marcado IA</span>
+          <ul className="d-list">
+            {inferred.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Figure>
+  );
+}
+
 export const diagramComponents = {
+  LensFlow,
+  LensSources,
   FactoryFlow,
   FactoryModels,
   FactoryGate,
