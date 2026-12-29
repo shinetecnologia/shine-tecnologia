@@ -4,7 +4,7 @@ export type Project = {
   tagline: string;
   description: string;
   stack: string[];
-  status: "produto" | "biblioteca" | "vitrine";
+  status: "produto" | "ferramenta" | "biblioteca" | "vitrine";
   links: {
     label: string;
     href: string;
@@ -13,21 +13,34 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "intellicita",
-    name: "Intellicita",
-    tagline: "Inteligência de licitações públicas para quem vende pro governo",
+    slug: "janus",
+    name: "Janus",
+    tagline: "Assistente pessoal que não manda seus dados pra lugar nenhum",
     description:
-      "SaaS que acompanha o Portal Nacional de Contratações Públicas (PNCP) em tempo real, entende o objeto de cada edital com embeddings (não só palavra-chave) e casa automaticamente com o perfil de cada empresa cliente — pra achar a licitação certa antes da concorrência, sem precisar caçar edital manualmente.",
-    stack: ["Next.js", "Fastify", "PostgreSQL + pgvector", "Python", "Turborepo"],
+      "Tarefas, lembretes, agenda, chat com IA (no seu Ollama, num modelo que roda dentro do navegador ou no seu próprio orquestrador), reunião gravada, transcrita e resumida, e conexão com Notion e Obsidian. Roda na sua máquina ou no seu navegador, sem conta e sem backend meu no meio. Sai como extensão (Chrome, Edge e Firefox) e como app web self-hosted, com a mesma base de código.",
+    stack: ["Manifest V3", "Java 17+ (Javalin)", "Ollama", "WebLLM", "Whisper local"],
     status: "produto",
-    links: [{ label: "Ver o produto", href: "http://204.168.156.198:3000" }],
+    links: [{ label: "Abrir o Janus", href: "/janus" }],
+  },
+  {
+    slug: "software-factory",
+    name: "Software Factory",
+    tagline: "De um card a uma PR em rascunho, com agentes de modelos diferentes no Orca",
+    description:
+      "CLI que roda em cima da orquestração do Orca. Cada etapa (spec, build, revisão, aprovação) é um agente numa worktree própria, e quem revisa é de outra família de modelo que quem escreveu. O gate é um script lido do branch base, então o agente não consegue afrouxar o critério pra passar. Vem com duas fábricas, feature e bugfix, e um plugin com painel dentro do Orca.",
+    stack: ["Node.js 24", "Orca", "Claude Code", "Codex", "Antigravity"],
+    status: "ferramenta",
+    links: [
+      { label: "CLI no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory" },
+      { label: "Plugin do Orca", href: "https://github.com/AndreLucasrs/orca-software-factory-plugin" },
+    ],
   },
   {
     slug: "aegis4j",
     name: "aegis4j",
-    tagline: "Biblioteca JVM open-source para colocar LLMs em produção com segurança",
+    tagline: "Biblioteca JVM open-source pra colocar LLM em produção com guardrails, RAG e roteamento de modelo",
     description:
-      "Lib Java/Kotlin/Clojure/Scala que fica na frente de qualquer LLM (Ollama, Anthropic, OpenAI e compatíveis) com guardrails determinísticos, skills com progressive disclosure, RAG via pgvector, roteamento de modelo por regras e cliente MCP embutido — tudo isso sem depender de nenhum framework agêntico pesado.",
+      "Lib pra Java, Kotlin, Clojure e Scala que fica na frente do LLM (Ollama, Anthropic, OpenAI e compatíveis). Traz guardrails determinísticos, skills com progressive disclosure, RAG via pgvector, roteamento de modelo por regras e cliente MCP embutido, sem puxar um framework agêntico pro seu projeto.",
     stack: ["Java 17+", "Gradle", "MCP", "pgvector"],
     status: "biblioteca",
     links: [{ label: "Repositório no GitHub", href: "https://github.com/AndreLucasrs/aegis4j" }],
@@ -35,9 +48,9 @@ export const projects: Project[] = [
   {
     slug: "cronos",
     name: "Cronos",
-    tagline: "Gestão de cronograma de projetos — e vitrine funcional do aegis4j",
+    tagline: "App de cronograma de projetos que usa o aegis4j de ponta a ponta",
     description:
-      "App real de gestão de projetos e tarefas onde cada pilar do aegis4j (guardrails, skills, RAG, roteamento de modelo, cliente MCP) se encaixa no dia a dia de um jeito que não parece forçado — a prova de que a lib funciona fora de um exemplo de documentação.",
+      "App de gestão de projetos e tarefas que usa cada pilar do aegis4j (guardrails, skills, RAG, roteamento de modelo, cliente MCP) em funcionalidades comuns do dia a dia. É onde eu testo a lib fora dos exemplos da documentação.",
     stack: ["Java 17+", "Javalin", "Ollama", "pgvector", "MCP"],
     status: "vitrine",
     links: [{ label: "Repositório no GitHub", href: "https://github.com/AndreLucasrs/cronos" }],

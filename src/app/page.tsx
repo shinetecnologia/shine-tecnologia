@@ -13,18 +13,19 @@ export default function Home() {
           className="font-mono-label text-sm uppercase tracking-widest"
           style={{ color: "var(--accent)" }}
         >
-          André Lucas — Shine Tecnologia
+          André Lucas
         </p>
         <h1 className="mt-4 max-w-2xl text-4xl font-medium leading-tight sm:text-5xl">
-          Software que resolve o problema de verdade, não o da demonstração.
+          Software que eu construo por conta própria, do backend à tela.
         </h1>
         <p
           className="mt-6 max-w-xl text-lg leading-relaxed"
           style={{ color: "var(--muted)" }}
         >
-          Construo produtos de ponta a ponta — do pipeline de dados até a
-          tela que o cliente usa — e uma biblioteca open-source pra colocar
-          IA em produção na JVM sem depender de framework pesado.
+          Um assistente pessoal que roda no seu navegador sem mandar seus
+          dados pra fora, uma fábrica de software com agentes em cima do Orca,
+          uma biblioteca open-source pra colocar IA em produção na JVM e o
+          app onde eu testo essa biblioteca.
         </p>
         <div className="mt-8 flex gap-4">
           <Link
@@ -46,7 +47,7 @@ export default function Home() {
 
       <section className="border-t py-16" style={{ borderColor: "var(--border)" }}>
         <h2 className="text-2xl font-medium">Em destaque</h2>
-        <div className="mt-8 grid gap-8 sm:grid-cols-3">
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
           {projects.map((project) => (
             <Link
               key={project.slug}

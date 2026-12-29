@@ -9,40 +9,39 @@ export default function SobrePage() {
 
       <div className="prose-shine mt-8">
         <p>
-          A Shine Tecnologia é o estúdio onde reúno o que construo por conta
-          própria: produtos ponta a ponta (como o Intellicita, um SaaS de
-          inteligência de licitações públicas) e ferramentas open-source pra
-          quem trabalha com IA generativa na JVM (o aegis4j e sua vitrine
-          funcional, o Cronos).
-        </p>
-        <p>
-          Por trás do estúdio, sou o André Lucas — Engenheiro de Software
-          Sênior, hoje no Mercado Livre, com histórico em pagamentos (PicPay,
-          TQI/PagSeguro). Currículo completo e trajetória de carreira ficam no
-          meu{" "}
+          Sou o André Lucas, engenheiro de software sênior no Mercado Livre.
+          Antes trabalhei com pagamentos no PicPay e na TQI/PagSeguro.
+          Currículo completo e trajetória de carreira ficam no meu{" "}
           <a
             href="https://andrelucasrs.github.io/"
             target="_blank"
             rel="noreferrer"
           >
-            portfólio pessoal
+            portfólio
           </a>
           .
+        </p>
+        <p>
+          Aqui junto o que construo por conta própria: o Janus, um assistente
+          pessoal que roda no navegador sem mandar seus dados pra lugar
+          nenhum; a Software Factory, que leva um card até uma PR em rascunho
+          usando agentes no Orca; e o aegis4j, uma biblioteca open-source pra
+          usar IA generativa na JVM, junto com o Cronos, o app onde eu testo a
+          lib.
         </p>
         <h2>Como trabalho</h2>
         <ul>
           <li>
-            Prefiro entender o problema de verdade antes de escolher a stack —
-            a arquitetura vem depois, nunca antes.
+            Entendo o problema antes de escolher a stack. A arquitetura vem
+            depois.
           </li>
           <li>
-            Escrevo o que preciso pro problema que tenho, não o que seria
-            interessante ter caso um problema hipotético apareça depois.
+            Escrevo o código que o problema de hoje pede, sem preparar
+            terreno pra um problema hipotético.
           </li>
           <li>
-            Documento decisão de infra e arquitetura com o motivo junto — não
-            só o &ldquo;o quê&rdquo;, também o &ldquo;por quê&rdquo; e o que
-            foi descartado no caminho.
+            Quando decido algo de infra ou arquitetura, escrevo o motivo
+            junto: o que escolhi, por quê, e o que descartei no caminho.
           </li>
         </ul>
         <h2>Contato</h2>

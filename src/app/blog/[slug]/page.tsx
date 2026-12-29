@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPostSlugs, getPostContent, formatDate } from "@/lib/blog";
+import { diagramComponents } from "@/components/diagrams";
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -47,7 +48,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       </div>
 
       <div className="prose-shine mt-10">
-        <MDXRemote source={content!} />
+        <MDXRemote source={content!} components={diagramComponents} />
       </div>
     </main>
   );

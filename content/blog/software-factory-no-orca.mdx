@@ -1,0 +1,94 @@
+---
+title: "Software Factory: de um card a uma PR em rascunho, com agentes no Orca"
+date: "2026-12-29"
+summary: "Montei em cima do Orca uma esteira em que cada etapa é um agente numa worktree. Quem revisa é de outra família de modelo, e o critério de aprovação fica num script que o agente não consegue mudar."
+tags: ["orca", "agentes", "software-factory"]
+---
+
+Pedir código pra um agente é fácil. Difícil é confiar no que volta. Se o
+mesmo modelo escreve, roda os testes e diz que está pronto, eu não tenho
+como saber se ele só concordou consigo mesmo. A
+[Software Factory](https://github.com/AndreLucasrs/orca-software-factory)
+separa essas funções: cada etapa é um agente com uma permissão, quem
+revisa vem de outro fornecedor, e quem decide se o código passa é um
+script que nenhum agente consegue editar.
+
+## O Orca
+
+O [Orca](https://github.com/stablyai/orca) é uma IDE open-source pra
+agentes. Ele abre Claude Code, Codex e outros em worktrees separadas, cada
+um no seu terminal, e tem uma orquestração (ainda experimental) com Runs,
+Tasks e um kanban de agentes. A fábrica usa essa orquestração em vez de
+reinventar uma.
+
+![Orca com um agente coordenador e workers em paralelo](/blog/software-factory/orca.jpg)
+*O Orca com um coordenador e vários workers em paralelo. Imagem do README do projeto.*
+
+## Como um job anda
+
+```bash
+factory run --type feature --card card.md
+```
+
+O comando cria uma worktree `factory/<id>` a partir do branch base, abre
+uma Run no Orca e cria uma Task por etapa. Cada papel escreve um arquivo
+(`intake.md`, `spec.md`, `round-1/build.md`…) que termina com uma linha
+`VERDICT:`. O motor lê essa linha pra decidir o próximo passo.
+
+<FactoryFlow />
+
+## Quem revisa não é quem escreveu
+
+<FactoryModels />
+
+O motor também tira uma foto da worktree antes e depois de cada papel. Se
+um papel de leitura mudar um arquivo, o job para e pergunta o que fazer:
+descartar, manter ou rejeitar. Descartar não apaga nada. As mudanças vão
+pra pasta do job e os commits pra um branch `factory-discarded/…`.
+
+## O gate mora no branch base
+
+`factory init` adiciona `factory/checks.sh` e `factory/factory.conf` no
+repositório. Você revisa, faz commit, e daí em diante o motor sempre roda
+a cópia do base. O builder pode editar o script no branch do job à
+vontade: o gate não lê essa versão, e mexer em `factory/` já reprova.
+
+<FactoryGate />
+
+O script detecta a stack (Node, Python, Go, Rust, Java/Kotlin, .NET, Ruby,
+PHP, Elixir) e roda lint, tipos, testes e build. Dá pra sobrescrever cada
+comando no `factory.conf`.
+
+### Bugfix
+
+A fábrica `sustentacao` põe triagem, reprodução e causa raiz antes do
+conserto. O agente que reproduz o bug só pode mexer em arquivo de teste. A
+PR sai com uma nota de causa raiz.
+
+<RegressionCheck />
+
+## Quando o job precisa de você
+
+O job para em três situações, e `factory resume` continua de onde parou:
+
+- **`needs_info`**: faltou informação no card. `--info "o que faltava"`.
+- **`escalated`**: o aprovador escalou ou as rodadas acabaram.
+  `--answer approve`, `reject` ou `another-round`, ou a resposta direto no
+  Orca.
+- **`failed`**: recomeça da etapa que falhou.
+
+Também dá pra fazer tudo isso pelo
+[plugin](https://github.com/AndreLucasrs/orca-software-factory-plugin), que
+põe um painel na barra lateral do Orca com os jobs de cada projeto, as
+etapas, os artefatos e os botões de decisão. Cada botão mostra o comando
+`factory` antes de rodar.
+
+![Painel da Software Factory no Orca, com quatro jobs em estados diferentes](/blog/software-factory/painel-jobs.png)
+*Um job rodando, um esperando decisão, um aprovado e um esperando informação.*
+
+## O que ainda falta
+
+O motor ainda não impede o builder de enfraquecer o teste que o
+reprodutor escreveu. Hoje quem pega isso são os revisores. E só a
+abertura de PR no GitHub foi testada contra um repositório real. GitLab,
+Azure DevOps e Bitbucket estão cobertos só por teste automatizado.
