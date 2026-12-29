@@ -8,23 +8,23 @@ export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   try {
-    const { meta } = getPostContent(params.slug);
+    const { meta } = getPostContent(slug);
     return { title: meta.title, description: meta.summary };
   } catch {
     return {};
   }
 }
 
-export default function PostPage({ params }: { params: { slug: string } }) {
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params;
   let meta, content;
   try {
-    ({ meta, content } = getPostContent(params.slug));
+    ({ meta, content } = getPostContent(slug));
   } catch {
     notFound();
   }
