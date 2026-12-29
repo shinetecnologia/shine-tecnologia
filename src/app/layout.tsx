@@ -24,11 +24,11 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Shine Tecnologia",
-    template: "%s — Shine Tecnologia",
+    default: "André Lucas",
+    template: "%s · André Lucas",
   },
   description:
-    "Portfólio e blog do André Lucas: Intellicita, aegis4j, Cronos e o resto do que sai do estúdio.",
+    "Site pessoal do André Lucas: projetos (Janus, Software Factory, aegis4j, Cronos) e blog.",
 };
 
 export default function RootLayout({

@@ -8,7 +8,7 @@ export default function Footer() {
         className="mx-auto flex max-w-5xl flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between"
         style={{ color: "var(--muted)" }}
       >
-        <p>Shine Tecnologia — software sob medida, um projeto real por vez.</p>
+        <p>André Lucas, engenheiro de software.</p>
         <div className="flex gap-4 font-mono-label">
           <a
             href="https://github.com/AndreLucasrs"

@@ -16,7 +16,7 @@ export default function Nav() {
           className="flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
           <Spark />
-          Shine Tecnologia
+          André Lucas
         </Link>
         <ul className="flex gap-6 text-sm font-mono-label uppercase">
           {links.map((link) => (

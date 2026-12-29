@@ -11,8 +11,8 @@ export default function BlogPage() {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-medium">Blog</h1>
       <p className="mt-3" style={{ color: "var(--muted)" }}>
-        Bastidores dos projetos, decisões de infra e o que aprendo escrevendo
-        software de verdade.
+        Bastidores dos projetos, decisões de infra e os problemas que
+        apareceram no caminho.
       </p>
 
       <div className="mt-10 flex flex-col gap-10">

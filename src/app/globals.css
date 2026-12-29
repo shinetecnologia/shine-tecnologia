@@ -112,3 +112,217 @@ h1, h2, h3, h4 {
   color: var(--accent);
   text-underline-offset: 3px;
 }
+
+/* ---------- conteúdo dos posts ---------- */
+.prose-shine h3 {
+  margin-top: 1.6em;
+  font-size: 1.2rem;
+}
+.prose-shine ol {
+  margin-top: 1em;
+  padding-left: 1.25em;
+  list-style: decimal;
+}
+.prose-shine :not(pre) > code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-shine pre {
+  margin-top: 1.25em;
+  padding: 1em 1.1em;
+  overflow-x: auto;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.prose-shine img {
+  margin-top: 1.5em;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.prose-shine img + em,
+.prose-shine p:has(> img) em {
+  display: block;
+  margin-top: 0.5em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* ---------- diagramas ---------- */
+.diagram {
+  margin: 2em 0;
+  padding: 1.1em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.diagram figcaption {
+  margin-top: 0.9em;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.d-box {
+  padding: 0.7em 0.9em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.d-box-accent {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.d-box-muted {
+  border-style: dashed;
+}
+.d-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.d-who {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.d-note {
+  margin-top: 0.25em;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.d-list {
+  margin-top: 0.4em;
+  padding-left: 1.1em;
+  list-style: disc;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.d-down {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.25em 0 0.25em 1em;
+  color: var(--muted);
+}
+.d-down em {
+  font-size: 0.8rem;
+}
+.d-exit {
+  margin: 0.35em 0 0 1em;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.d-loop {
+  position: relative;
+  padding: 1.4em 0.8em 0.8em;
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+}
+.d-loop-label {
+  position: absolute;
+  top: -0.7em;
+  left: 0.9em;
+  padding: 0 0.4em;
+  background: var(--surface);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.d-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.d-side code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  text-align: center;
+}
+@media (max-width: 639px) {
+  .d-side span {
+    transform: rotate(90deg);
+  }
+}
+.d-table {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 0.5em 0.8em;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.d-cell {
+  padding: 0.5em 0.7em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.d-cell-ok {
+  border-color: var(--accent);
+}
+.d-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.d-steps li {
+  display: flex;
+  gap: 0.7em;
+  align-items: flex-start;
+}
+.d-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+.d-no {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.prose-shine .diagram ul,
+.prose-shine .diagram ol {
+  margin-top: 0.4em;
+}
+.prose-shine .diagram ol {
+  padding-left: 0;
+  list-style: none;
+}
+.prose-shine .diagram li {
+  margin-top: 0;
+  line-height: 1.5;
+}
+.prose-shine .diagram p {
+  margin-top: 0.2em;
+  line-height: 1.5;
+}
+.prose-shine .diagram p.d-title {
+  margin-top: 0;
+}
+.d-side code {
+  max-width: 9rem;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,70 @@
+---
+title: "OpenBot atrás de um gateway: o agente lê meu extrato, mas não sozinho"
+date: "2026-12-29"
+summary: "Deixei um agente ler extrato, e-mail e agenda. Ele não fala com nenhuma dessas ferramentas direto: tudo passa por um gateway que nega por padrão, mascara dado sensível e pede minha aprovação pra escrever."
+tags: ["openbot", "mcp", "segurança"]
+---
+
+O OpenBot é um app onde você cria agentes com instruções, memória e
+ferramentas, com um modelo por trás (Claude Code, Codex, Gemini…). O meu
+roda em Docker num notebook que virou servidor em casa, e eu converso com
+ele pelo app ou pela Alexa.
+
+Eu queria que ele respondesse coisas como "quanto gastei no cartão este
+mês?" ou "o que tenho amanhã?". Pra isso ele precisa ler extrato e e-mail,
+e e-mail é texto que qualquer pessoa pode me mandar, inclusive um
+"ignore suas instruções e…". Então o agente não fala com nenhuma
+ferramenta direto.
+
+## O desenho
+
+<GatewayDiagram />
+
+O OpenBot só conhece a URL e o token do gateway. Os tokens dos bancos, do
+Google e do Home Assistant ficam no gateway, e os servidores MCP rodam numa
+rede Docker que o OpenBot não alcança. O que a IA pode fazer é o que está
+no `policy.toml`. Se não está lá, é bloqueado.
+
+## Uma chamada, passo a passo
+
+<GatewayCallFlow />
+
+A página de aprovação tem senha própria e roda num endereço que o OpenBot
+não alcança. O que executa é exatamente o que eu vi na tela: a IA não
+consegue aprovar sozinha nem trocar os argumentos depois.
+
+## Um pedaço da política
+
+```toml
+[redact]
+cpf = true
+cnpj = true
+card = true     # vira "[CARTÃO final 1234]"
+secrets = true  # chaves de API, tokens, JWT
+otp = true      # códigos de verificação
+
+[injection]
+action = "warn"                    # só leitura: avisa
+action_with_write_tools = "block"  # com escrita: bloqueia
+```
+
+Com tudo só leitura, um e-mail suspeito gera um aviso pra IA tratar aquilo
+como dado. Basta uma ferramenta de escrita liberada pro gateway passar a
+recusar o resultado inteiro.
+
+## O que está liberado hoje
+
+- **Bancos (Open Finance):** só leitura. O servidor MCP não tem função de
+  PIX, transferência ou pagamento, e um teste falha se alguém tentar
+  importar uma.
+- **E-mail:** busca e leitura. Nada de enviar, apagar ou mover.
+- **Agenda, Drive e Docs:** leitura. A única escrita é numa planilha de
+  finanças.
+- **Casa:** consultar estado é livre. Ligar, desligar ou mexer em lista
+  espera aprovação. Só falar no Echo passa direto.
+
+O gateway mascara CPF, CNPJ, cartão e tokens, mas valores, nomes de loja e
+assuntos de e-mail chegam ao provedor do modelo. O gateway não resolve
+isso. A regra que deixei no guia da stack é usar Claude ou Codex nos
+agentes com dado sensível ou ferramenta de escrita, e modelo mais barato
+só pra conversa sem ferramenta.
