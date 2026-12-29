@@ -34,7 +34,7 @@ export const projects: Project[] = [
       { label: "Abrir no Orca", href: "https://orca.dev/plugins/andrelucasrs.software-factory?catalog=community" },
       { label: "Página no orca.dev", href: "https://orca.dev/plugins/andrelucasrs/orca-software-factory-plugin" },
       { label: "Plugin no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory-plugin" },
-      { label: "CLI no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory" },
+      { label: "CLI no GitHub", href: "https://github.com/AndreLucasrs/shine-software-factory" },
     ],
   },
   {
