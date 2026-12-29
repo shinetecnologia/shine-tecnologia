@@ -47,13 +47,17 @@ export default async function ProjetoPage({ params }: Props) {
         ))}
       </div>
 
-      <div className="mt-10 flex gap-4">
-        {project.links.map((link) => (
+      <div className="mt-10 flex flex-wrap gap-3">
+        {project.links.map((link, i) => (
           <a
             key={link.href}
             href={link.href}
-            className="rounded-full px-5 py-2.5 text-sm font-medium"
-            style={{ background: "var(--accent)", color: "var(--accent-fg)" }}
+            className="rounded-full border px-5 py-2.5 text-sm font-medium"
+            style={
+              i === 0
+                ? { background: "var(--accent)", color: "var(--accent-fg)", borderColor: "var(--accent)" }
+                : { borderColor: "var(--border)" }
+            }
           >
             {link.label}
           </a>

@@ -23,9 +23,10 @@ export default function Home() {
           style={{ color: "var(--muted)" }}
         >
           Um assistente pessoal que roda no seu navegador sem mandar seus
-          dados pra fora, uma fábrica de software com agentes em cima do Orca,
-          uma biblioteca open-source pra colocar IA em produção na JVM e o
-          app onde eu testo essa biblioteca.
+          dados pra fora, dois plugins pro Orca (uma fábrica de software com
+          agentes e um relatório visual do que cada branch entregou), uma
+          biblioteca open-source pra colocar IA em produção na JVM e o app
+          onde eu testo essa biblioteca.
         </p>
         <div className="mt-8 flex gap-4">
           <Link

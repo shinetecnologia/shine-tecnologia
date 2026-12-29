@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s · André Lucas",
   },
   description:
-    "Site pessoal do André Lucas: projetos (Janus, Software Factory, aegis4j, Cronos) e blog.",
+    "Site pessoal do André Lucas: projetos (Janus, Software Factory, Delivery Lens, aegis4j, Cronos) e blog.",
 };
 
 export default function RootLayout({

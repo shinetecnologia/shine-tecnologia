@@ -1,0 +1,70 @@
+---
+title: "Delivery Lens: o que o branch entregou, ao lado do que foi pedido"
+date: "2026-12-29"
+summary: "Um relatório em HTML, que abre offline, gerado a partir de dois commits: o card ao lado do diff, as partes do sistema que mudaram e os diagramas também como arquivo do Excalidraw. Agora também é plugin do Orca."
+tags: ["delivery-lens", "orca", "code-review"]
+---
+
+Quando a [Software Factory](/blog/software-factory-no-orca) termina um job,
+sobra uma PR em rascunho. O diff mostra o que mudou linha a linha, mas não
+responde as perguntas que eu faço primeiro: isso é o que o card pedia? Que
+partes do sistema foram tocadas? Mudou rota, banco, dependência, CI? O
+[Delivery Lens](https://github.com/AndreLucasrs/delivery-lens) responde isso
+num `report.html` que abre offline.
+
+![Relatório do Delivery Lens com um diagrama de sequência de um pedido](/blog/delivery-lens/relatorio.jpg)
+*Um relatório de exemplo. Cada diagrama tem botão pra baixar o .excalidraw.*
+
+## Como ele monta o relatório
+
+<LensFlow />
+
+A entrada principal é o git: uma base e um head. O diff é igual no GitHub,
+GitLab, Azure DevOps, Bitbucket ou Gitea, então o provedor só entra pra
+buscar título, autor, card e status do CI da PR. Sem CLI nem token, o
+relatório sai sem essa parte. Credenciais na URL do remote são removidas
+antes de gravar, e token nunca aparece em log.
+
+## Fato e inferência separados
+
+<LensSources />
+
+O `extract` é determinístico. Com a mesma entrada, gera o mesmo
+`extraction.json`, e os testes conferem isso. Ele lê manifestos de
+dependência de várias linguagens (npm, Python, Go, Maven, Gradle, .NET,
+Cargo, Ruby), rotas de Express, Fastify, FastAPI, Spring, ASP.NET, Go e
+Next.js, e migrations de Prisma, Alembic, Django, Rails, EF Core e SQL puro.
+Arquivos sensíveis como `.env`, `*.pem` e `*.key` nunca têm o diff embutido.
+
+A parte de IA é opcional. Um agente lê o diff e escreve `narrative.json` com
+fluxos, riscos e testes. O `delivery-lens validate` confere o formato antes
+de entrar no relatório, e tudo que veio dali aparece com o selo **IA**.
+
+## No Orca
+
+O Delivery Lens está no catálogo da comunidade do Orca
+([página no orca.dev](https://orca.dev/plugins/AndreLucasrs/delivery-lens),
+[abrir no Orca](https://orca.dev/plugins/andrelucasrs.delivery-lens?catalog=community)).
+Não precisa de npm: você escolhe uma worktree, a base e o head, e clica em
+**Gerar relatório**. O relatório abre no navegador do Orca e os diagramas
+abrem no editor de Excalidraw. **Pedir narrativa a um agente** acrescenta as
+seções de IA.
+
+![Painel do Delivery Lens no Orca ao lado de um relatório gerado](/blog/delivery-lens/painel.jpg)
+*O painel à esquerda, com a worktree, a base e o head. O relatório gerado à direita.*
+
+Na Software Factory ele roda sozinho no fim de cada job e acrescenta uma
+linha do tempo com as rodadas, o resultado do gate e as revisões. O plugin
+da fábrica tem um botão pra abrir esse relatório.
+
+## Pela linha de comando
+
+```bash
+npm install -g github:AndreLucasrs/delivery-lens
+delivery-lens run --repo . --out-dir /tmp/review
+open /tmp/review/report.html
+```
+
+Sem `--base`, ele compara com o merge-base da branch padrão, como uma PR.
+`--lang` troca o idioma do relatório entre português, inglês, espanhol,
+alemão, francês, chinês e japonês.
