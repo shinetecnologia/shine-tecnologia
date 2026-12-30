@@ -35,6 +35,8 @@ export const projects: Project[] = [
       { label: "Página no orca.dev", href: "https://orca.dev/plugins/andrelucasrs/orca-software-factory-plugin" },
       { label: "Plugin no GitHub", href: "https://github.com/AndreLucasrs/orca-software-factory-plugin" },
       { label: "CLI no GitHub", href: "https://github.com/AndreLucasrs/shine-software-factory" },
+      { label: "Pacote no Pi", href: "https://pi.dev/packages/shine-software-factory" },
+      { label: "npm", href: "https://www.npmjs.com/package/shine-software-factory" },
     ],
   },
   {
@@ -49,6 +51,8 @@ export const projects: Project[] = [
       { label: "Abrir no Orca", href: "https://orca.dev/plugins/andrelucasrs.delivery-lens?catalog=community" },
       { label: "Página no orca.dev", href: "https://orca.dev/plugins/AndreLucasrs/delivery-lens" },
       { label: "GitHub", href: "https://github.com/AndreLucasrs/delivery-lens" },
+      { label: "Pacote no Pi", href: "https://pi.dev/packages/delivery-lens" },
+      { label: "npm", href: "https://www.npmjs.com/package/delivery-lens" },
     ],
   },
   {
