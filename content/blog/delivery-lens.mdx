@@ -60,10 +60,14 @@ da fábrica tem um botão pra abrir esse relatório.
 ## Pela linha de comando
 
 ```bash
-npm install -g github:AndreLucasrs/delivery-lens
+npm install -g delivery-lens
 delivery-lens run --repo . --out-dir /tmp/review
 open /tmp/review/report.html
 ```
+
+Ele também é um [pacote do Pi](https://pi.dev/packages/delivery-lens):
+`pi install npm:delivery-lens` instala a skill que ensina o agente a gerar o
+relatório.
 
 Sem `--base`, ele compara com o merge-base da branch padrão, como uma PR.
 `--lang` troca o idioma do relatório entre português, inglês, espanhol,
